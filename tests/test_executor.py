@@ -533,7 +533,8 @@ if J_PY:
           r11a.status == "refused" and r11a.failure_reason == "PATH_ESCAPE" and s11a.n == 0,
           f"{r11a.failure_reason}/calls={s11a.n}")
 else:
-    # 环境不允许建 junction 时的确定性降级：直接对 realpath 打桩模拟越界
+    # 环境不允许建 junction 时的确定性降级：写占位文件并直接对 realpath 打桩模拟越界
+    _write(os.path.join(PY_ESC, "requirements.txt"), "requests==2.31.0\n")
     real_realpath = executor.os.path.realpath
 
     def fake_realpath(p, *a, **k):

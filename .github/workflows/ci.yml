@@ -43,4 +43,6 @@ jobs:
           python tests/test_lifecycle_view.py
           python tests/test_serve_page_text.py
           python tests/test_mcp_server.py
+          python cli.py init
+          python adapters/installer.py install --host codex --yes
           python tests/test_doctor.py
