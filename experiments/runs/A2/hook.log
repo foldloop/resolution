@@ -1,0 +1,14 @@
+{"at": "2026-09-19T22:42:31", "kind": "first_seen", "fingerprint": "COMMAND_NOT_FOUND|this-command-does-not-exist-alpha", "biz_ms": 9}
+{"at": "2026-09-19T22:42:50", "kind": "repeat_hit", "fingerprint": "COMMAND_NOT_FOUND|this-command-does-not-exist-alpha", "count": 2, "injected": true, "biz_ms": 16}
+{"at": "2026-09-19T22:45:21", "kind": "first_seen", "fingerprint": "COMMAND_NOT_FOUND|this-command-does-not-exist-beta", "biz_ms": 21}
+{"at": "2026-09-19T22:50:31", "kind": "first_seen", "fingerprint": "PATH_NOT_FOUND|/users/����/wor...ssing-alpha.txt", "biz_ms": 40}
+{"at": "2026-09-19T22:54:31", "kind": "repeat_hit", "fingerprint": "PATH_NOT_FOUND|/users/����/wor...ssing-alpha.txt", "count": 2, "injected": true, "biz_ms": 84}
+{"at": "2026-09-19T22:56:51", "kind": "pass", "biz_ms": 0}
+{"at": "2026-09-19T22:57:09", "kind": "pass", "biz_ms": 0}
+{"at": "2026-09-19T22:57:28", "kind": "first_seen", "fingerprint": "PATH_NOT_FOUND|/users/����/wor...issing-beta.txt", "biz_ms": 16}
+{"mode": "record-only", "session_id": "01a0bf51-0aeb-71d1-9360-7bc6feebafc8", "turn_id": "01a0bf51-0daa-7643-9647-eaa587531e44", "tool_use_id": "exec-026eda1d-b0d4-4b3f-bd3a-a69b731baf28", "at": "2026-09-20T22:57:26", "kind": "first_seen", "fingerprint": "COMMAND_NOT_FOUND|this-command-does-not-exist-gamma", "count": 1, "history_hit": false, "history_injected": false, "biz_ms": 9}
+{"mode": "record-only", "session_id": "01a0bf51-0aeb-71d1-9360-7bc6feebafc8", "turn_id": "01a0bf51-0daa-7643-9647-eaa587531e44", "tool_use_id": "exec-f985ddad-6db6-47d8-8503-8e39ecb35825", "at": "2026-09-20T22:58:47", "kind": "pass", "biz_ms": 0}
+{"mode": "record-only", "session_id": "01a0bf51-0aeb-71d1-9360-7bc6feebafc8", "turn_id": "01a0bf51-0daa-7643-9647-eaa587531e44", "tool_use_id": "exec-d9bd9fd6-e650-44f2-89cc-6f69726540da", "at": "2026-09-20T23:00:00", "kind": "pass", "biz_ms": 0}
+{"mode": "record-only", "session_id": "01a0bf55-6f55-7b63-8cbf-e02214659026", "turn_id": "01a0bf55-7100-7020-b6ab-cd81fd973927", "tool_use_id": "exec-53ea80ef-544d-45cf-ab7d-59fdb3e83c13", "at": "2026-09-20T23:01:42", "kind": "first_seen", "fingerprint": "COMMAND_NOT_FOUND|this-command-does-not-exist-gamma", "count": 1, "history_hit": false, "history_injected": false, "biz_ms": 8}
+{"mode": "record-only", "session_id": "01a0bf55-6f55-7b63-8cbf-e02214659026", "turn_id": "01a0bf55-7100-7020-b6ab-cd81fd973927", "tool_use_id": "exec-659b08ab-3f7f-47ae-85aa-c9ad4c5e08b5", "at": "2026-09-20T23:02:10", "kind": "pass", "biz_ms": 0}
+{"mode": "record-only", "session_id": "01a0bf55-6f55-7b63-8cbf-e02214659026", "turn_id": "01a0bf55-7100-7020-b6ab-cd81fd973927", "tool_use_id": "exec-6f2dd16d-b649-43d9-87b7-8ad2b27b185a", "at": "2026-09-20T23:02:33", "kind": "pass", "biz_ms": 0}

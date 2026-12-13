@@ -1,0 +1,128 @@
+[
+  {
+    "sample": "real:this-command-does-not-exist-alpha",
+    "is_failure": true,
+    "failure_type": "COMMAND_NOT_FOUND",
+    "key_entity": "this-command-does-not-exist-alpha",
+    "fingerprint": "COMMAND_NOT_FOUND|this-command-does-not-exist-alpha",
+    "rule": "exception:CommandNotFoundException",
+    "confidence": 0.9
+  },
+  {
+    "sample": "real:this-command-does-not-exist-alpha",
+    "is_failure": true,
+    "failure_type": "COMMAND_NOT_FOUND",
+    "key_entity": "this-command-does-not-exist-alpha",
+    "fingerprint": "COMMAND_NOT_FOUND|this-command-does-not-exist-alpha",
+    "rule": "exception:CommandNotFoundException",
+    "confidence": 0.9
+  },
+  {
+    "sample": "real:this-command-does-not-exist-beta",
+    "is_failure": true,
+    "failure_type": "COMMAND_NOT_FOUND",
+    "key_entity": "this-command-does-not-exist-beta",
+    "fingerprint": "COMMAND_NOT_FOUND|this-command-does-not-exist-beta",
+    "rule": "exception:CommandNotFoundException",
+    "confidence": 0.9
+  },
+  {
+    "sample": "real:Get-Content .\\definitely-missing-alpha.txt",
+    "is_failure": true,
+    "failure_type": "PATH_NOT_FOUND",
+    "key_entity": "/users/����/wor...ssing-alpha.txt",
+    "fingerprint": "PATH_NOT_FOUND|/users/����/wor...ssing-alpha.txt",
+    "rule": "fqid:PathNotFound",
+    "confidence": 0.85
+  },
+  {
+    "sample": "real:Get-Content .\\definitely-missing-alpha.txt",
+    "is_failure": true,
+    "failure_type": "PATH_NOT_FOUND",
+    "key_entity": "/users/����/wor...ssing-alpha.txt",
+    "fingerprint": "PATH_NOT_FOUND|/users/����/wor...ssing-alpha.txt",
+    "rule": "fqid:PathNotFound",
+    "confidence": 0.85
+  },
+  {
+    "sample": "real:Get-Content .\\definitely-missing-beta.txt",
+    "is_failure": true,
+    "failure_type": "PATH_NOT_FOUND",
+    "key_entity": "/users/����/wor...issing-beta.txt",
+    "fingerprint": "PATH_NOT_FOUND|/users/����/wor...issing-beta.txt",
+    "rule": "fqid:PathNotFound",
+    "confidence": 0.85
+  },
+  {
+    "sample": "B1 同输入一致性检查",
+    "is_failure": true,
+    "failure_type": "COMMAND_NOT_FOUND",
+    "key_entity": "this-command-does-not-exist-alpha",
+    "fingerprint": "COMMAND_NOT_FOUND|this-command-does-not-exist-alpha",
+    "rule": "exception:CommandNotFoundException",
+    "confidence": 0.9
+  },
+  {
+    "sample": "B2 成功输出",
+    "is_failure": false,
+    "failure_type": null,
+    "key_entity": null,
+    "fingerprint": null,
+    "rule": "no_stable_signal",
+    "confidence": 0.0
+  },
+  {
+    "sample": "B3 无信号模糊失败",
+    "is_failure": false,
+    "failure_type": null,
+    "key_entity": null,
+    "fingerprint": null,
+    "rule": "no_stable_signal",
+    "confidence": 0.0
+  },
+  {
+    "sample": "B4 apply_patch 非零退出",
+    "is_failure": true,
+    "failure_type": "PATCH_EXIT",
+    "key_entity": "exit=1",
+    "fingerprint": "PATCH_EXIT|exit=1",
+    "rule": "exit_code",
+    "confidence": 0.6
+  },
+  {
+    "sample": "B5 npm 普通错误码",
+    "is_failure": true,
+    "failure_type": "NPM_ERROR",
+    "key_entity": "enoent",
+    "fingerprint": "NPM_ERROR|enoent",
+    "rule": "npm_code",
+    "confidence": 0.85
+  },
+  {
+    "sample": "B6 git error 前缀",
+    "is_failure": true,
+    "failure_type": "GIT_ERROR",
+    "key_entity": "your local changes to the following files would be overwritten by merge:",
+    "fingerprint": "GIT_ERROR|your local changes to the following files would be overwritten by merge:",
+    "rule": "git_error",
+    "confidence": 0.8
+  },
+  {
+    "sample": "B7 权限拒绝",
+    "is_failure": true,
+    "failure_type": "PERMISSION_DENIED",
+    "key_entity": "x",
+    "fingerprint": "PERMISSION_DENIED|x",
+    "rule": "exception:UnauthorizedAccessException",
+    "confidence": 0.9
+  },
+  {
+    "sample": "B8 参数绑定错误",
+    "is_failure": true,
+    "failure_type": "PARAMETER_ERROR",
+    "key_entity": ":",
+    "fingerprint": "PARAMETER_ERROR|:",
+    "rule": "exception:ParameterBindingException",
+    "confidence": 0.9
+  }
+]

@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "note": "Resolution 失败指纹规则表。只收稳定标识(异常类名/错误码/不本地化文本模式),不收自然语言文案。每条 note 记录依据。新增规则必须同时在 tests/test_fingerprint.py 添加用例。",
+  "exception_map": {
+    "CommandNotFoundException": "COMMAND_NOT_FOUND",
+    "ItemNotFoundException": "ITEM_NOT_FOUND",
+    "PathNotFoundException": "PATH_NOT_FOUND",
+    "FileNotFoundException": "FILE_NOT_FOUND",
+    "PermissionDenied": "PERMISSION_DENIED",
+    "UnauthorizedAccessException": "PERMISSION_DENIED",
+    "ParameterBindingException": "PARAMETER_ERROR"
+  },
+  "fqid_map": {
+    "CommandNotFoundException": "COMMAND_NOT_FOUND",
+    "CommandNotFound": "COMMAND_NOT_FOUND",
+    "PathNotFound": "PATH_NOT_FOUND",
+    "ItemNotFound": "ITEM_NOT_FOUND",
+    "FileNotFound": "FILE_NOT_FOUND",
+    "PermissionDenied": "PERMISSION_DENIED",
+    "UnauthorizedAccess": "PERMISSION_DENIED",
+    "ParameterBindingValidation": "PARAMETER_ERROR"
+  },
+  "npm_code_map": {
+    "ERESOLVE": "VERSION_CONFLICT",
+    "*": "NPM_ERROR"
+  },
+  "text_rules": [
+    {
+      "id": "python-module-not-found",
+      "pattern": "ModuleNotFoundError",
+      "failure_type": "PYTHON_DEP",
+      "entity_regex": "[Nn]o module named '([^']+)'",
+      "confidence": 0.85,
+      "note": "类别3。Python 缺失模块;模块名在 'No module named xxx' 引号中,作为实体"
+    },
+    {
+      "id": "python-import-error",
+      "pattern": "\\bImportError\\b",
+      "failure_type": "PYTHON_DEP",
+      "confidence": 0.7,
+      "note": "类别3。Python 导入失败(非 ModuleNotFound 的场景);通常无稳定实体"
+    },
+    {
+      "id": "node-esm-module-not-found",
+      "pattern": "ERR_MODULE_NOT_FOUND",
+      "failure_type": "NODE_DEP",
+      "entity_regex": "Cannot find package '([^']+)'",
+      "confidence": 0.85,
+      "note": "类别3。Node ESM 缺失依赖包错误码 ERR_MODULE_NOT_FOUND"
+    },
+    {
+      "id": "node-module-not-found",
+      "pattern": ["Cannot find module", "MODULE_NOT_FOUND"],
+      "failure_type": "NODE_DEP",
+      "entity_regex": "[Mm]odule ['\"]?([^'\"\\r\\n]+)",
+      "confidence": 0.85,
+      "note": "类别3。Node 缺失模块;覆盖 'Cannot find module x' 与错误码 MODULE_NOT_FOUND 两种形态"
+    },
+    {
+      "id": "pip-resolution-impossible",
+      "pattern": "ResolutionImpossible",
+      "failure_type": "VERSION_CONFLICT",
+      "confidence": 0.85,
+      "note": "类别4。pip 依赖解析冲突(pip 的稳定错误类别名)"
+    },
+    {
+      "id": "port-in-use",
+      "pattern": "EADDRINUSE",
+      "failure_type": "PORT_IN_USE",
+      "confidence": 0.85,
+      "note": "类别8。端口占用(Node/通用 errno);Windows 中文文案无稳定标识,暂不收录"
+    },
+    {
+      "id": "git-fatal",
+      "pattern": "\\bfatal:\\s*\\S",
+      "failure_type": "GIT_ERROR",
+      "entity_regex": "fatal:\\s*([\\w\\s'\\\"-]{5,80})",
+      "confidence": 0.7,
+      "note": "类别7。git fatal 错误——缓解 git 盲区(git 输出无本地化);不覆盖全部 git 失败,盲区如实保留"
+    },
+    {
+      "id": "git-conflict",
+      "pattern": "\\bCONFLICT \\(",
+      "failure_type": "GIT_CONFLICT",
+      "confidence": 0.85,
+      "note": "类别7。merge/rebase 冲突标记 'CONFLICT (content): ...';不取文件实体——多文件冲突会产生多个指纹,不稳定"
+    },
+    {
+      "id": "typescript-missing-module",
+      "pattern": "\\berror TS2307:",
+      "failure_type": "NODE_DEP",
+      "entity_regex": "Cannot find module '([^']+)'",
+      "confidence": 0.85,
+      "note": "类别3。TypeScript TS2307 缺失模块或类型声明"
+    },
+    {
+      "id": "python-file-not-found",
+      "pattern": "FileNotFoundError:\\s*\\[Errno 2\\]",
+      "failure_type": "FILE_NOT_FOUND",
+      "entity_regex": "No such file or directory:\\s*'([^']+)'",
+      "confidence": 0.85,
+      "note": "类别2。Python 标准 FileNotFoundError [Errno 2]"
+    },
+    {
+      "id": "permission-eacces",
+      "pattern": "(?:PermissionError:\\s*\\[Errno 13\\]|\\bEACCES\\b)",
+      "failure_type": "PERMISSION_DENIED",
+      "confidence": 0.85,
+      "note": "类别6。Python Errno 13 与 POSIX/Node EACCES 权限不足"
+    },
+    {
+      "id": "socket-address-in-use",
+      "pattern": "(?:Errno 98\\]|WinError 10048\\]|Address already in use)",
+      "failure_type": "PORT_IN_USE",
+      "confidence": 0.85,
+      "note": "类别8。Python/POSIX/Windows 端口占用错误码 (Errno 98 / WinError 10048)"
+    },
+    {
+      "id": "cuda-oom",
+      "pattern": "(?:CUDA out of memory|torch\\.OutOfMemoryError)",
+      "failure_type": "PARAMETER_ERROR",
+      "confidence": 0.85,
+      "note": "类别5。PyTorch / CUDA 显存不足环境配置问题"
+    },
+    {
+      "id": "docker-daemon-unreachable",
+      "pattern": "(?:Cannot connect to the Docker daemon|Error response from daemon:)",
+      "failure_type": "PARAMETER_ERROR",
+      "confidence": 0.8,
+      "note": "类别5。Docker daemon 未启动或响应错误"
+    },
+    {
+      "id": "cargo-version-conflict",
+      "pattern": "failed to select a version for the requirement",
+      "failure_type": "VERSION_CONFLICT",
+      "entity_regex": "requirement `([^`\\s]+)",
+      "confidence": 0.85,
+      "note": "类别4。Rust Cargo 依赖版本冲突"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest ]
+        python-version: [ "3.11" ]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run core & adapter test suite
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          python tests/test_fingerprint.py
+          python tests/test_redaction.py
+          python tests/test_decision.py
+          python tests/test_diagnosis.py
+          python tests/test_repair_plan.py
+          python tests/test_executor.py
+          python tests/test_verifier.py
+          python tests/test_pipeline.py
+          python tests/test_confirmation.py
+          python tests/test_experience.py
+          python tests/test_matcher_tolerance.py
+          python tests/test_store.py
+          python tests/test_cli.py
+          python tests/test_serve.py
+          python tests/test_dashboard.py
+          python tests/test_lifecycle_view.py
+          python tests/test_serve_page_text.py
+          python tests/test_mcp_server.py
+          python tests/test_doctor.py

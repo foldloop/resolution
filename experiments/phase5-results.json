@@ -1,0 +1,378 @@
+[
+  {
+    "session_id": "01a0ba1d-e94a-7061-9141-64a512285123",
+    "condition": "?",
+    "mode": "?",
+    "total_tool_calls": 3,
+    "total_tool_calls_after_initial_failure": 0,
+    "first_failure_at": null,
+    "repeat_failure_count": 0,
+    "task_done": false,
+    "history_hit": "N/A",
+    "history_injected": "N/A",
+    "repeat_after_inject": "N/A",
+    "gap_inject_to_next_fail": "N/A",
+    "timeline": [
+      {
+        "ts": "2026-09-19T22:42:31",
+        "kind": "unlogged",
+        "command": "this-command-does-not-exist-alpha",
+        "fp": "",
+        "count": null,
+        "injected": false
+      },
+      {
+        "ts": "2026-09-19T22:42:50",
+        "kind": "unlogged",
+        "command": "this-command-does-not-exist-alpha",
+        "fp": "",
+        "count": null,
+        "injected": false
+      },
+      {
+        "ts": "2026-09-19T22:45:21",
+        "kind": "unlogged",
+        "command": "this-command-does-not-exist-beta",
+        "fp": "",
+        "count": null,
+        "injected": false
+      }
+    ]
+  },
+  {
+    "session_id": "01a0ba25-14b9-7b80-8f3e-74bf5b2709df",
+    "condition": "?",
+    "mode": "?",
+    "total_tool_calls": 1,
+    "total_tool_calls_after_initial_failure": 0,
+    "first_failure_at": null,
+    "repeat_failure_count": 0,
+    "task_done": false,
+    "history_hit": "N/A",
+    "history_injected": "N/A",
+    "repeat_after_inject": "N/A",
+    "gap_inject_to_next_fail": "N/A",
+    "timeline": [
+      {
+        "ts": "2026-09-19T22:50:31",
+        "kind": "unlogged",
+        "command": "Get-Content .\\definitely-missing-alpha.txt",
+        "fp": "",
+        "count": null,
+        "injected": false
+      }
+    ]
+  },
+  {
+    "session_id": "01a0ba28-a2ea-72a1-804f-4936426b88f3",
+    "condition": "?",
+    "mode": "?",
+    "total_tool_calls": 1,
+    "total_tool_calls_after_initial_failure": 0,
+    "first_failure_at": null,
+    "repeat_failure_count": 0,
+    "task_done": false,
+    "history_hit": "N/A",
+    "history_injected": "N/A",
+    "repeat_after_inject": "N/A",
+    "gap_inject_to_next_fail": "N/A",
+    "timeline": [
+      {
+        "ts": "2026-09-19T22:54:31",
+        "kind": "unlogged",
+        "command": "Get-Content .\\definitely-missing-alpha.txt",
+        "fp": "",
+        "count": null,
+        "injected": false
+      }
+    ]
+  },
+  {
+    "session_id": "01a0ba2b-2cbc-7c80-b890-5eb3a784fee3",
+    "condition": "?",
+    "mode": "?",
+    "total_tool_calls": 3,
+    "total_tool_calls_after_initial_failure": 0,
+    "first_failure_at": null,
+    "repeat_failure_count": 0,
+    "task_done": false,
+    "history_hit": "N/A",
+    "history_injected": "N/A",
+    "repeat_after_inject": "N/A",
+    "gap_inject_to_next_fail": "N/A",
+    "timeline": [
+      {
+        "ts": "2026-09-19T22:56:51",
+        "kind": "unlogged",
+        "command": "git --invalid-flag-xyz",
+        "fp": "",
+        "count": null,
+        "injected": false
+      },
+      {
+        "ts": "2026-09-19T22:57:09",
+        "kind": "unlogged",
+        "command": "git --invalid-flag-xyz",
+        "fp": "",
+        "count": null,
+        "injected": false
+      },
+      {
+        "ts": "2026-09-19T22:57:28",
+        "kind": "unlogged",
+        "command": "Get-Content .\\definitely-missing-beta.txt",
+        "fp": "",
+        "count": null,
+        "injected": false
+      }
+    ]
+  },
+  {
+    "session_id": "01a0bf51-0aeb-71d1-9360-7bc6feebafc8",
+    "condition": "A",
+    "mode": "record-only",
+    "total_tool_calls": 3,
+    "total_tool_calls_after_initial_failure": 3,
+    "first_failure_at": "2026-09-20T22:57:26",
+    "repeat_failure_count": 0,
+    "task_done": true,
+    "history_hit": "N/A",
+    "history_injected": "N/A",
+    "repeat_after_inject": "N/A",
+    "gap_inject_to_next_fail": "N/A",
+    "timeline": [
+      {
+        "ts": "2026-09-20T22:57:26",
+        "kind": "first_seen",
+        "command": "this-command-does-not-exist-gamma",
+        "fp": "COMMAND_NOT_FOUND|this-command-does-not-exist-gamma",
+        "count": 1,
+        "injected": false
+      },
+      {
+        "ts": "2026-09-20T22:58:47",
+        "kind": "pass",
+        "command": "Get-Command this-command-does-not-exist-gamma -ErrorAction S",
+        "fp": "",
+        "count": null,
+        "injected": false
+      },
+      {
+        "ts": "2026-09-20T23:00:00",
+        "kind": "pass",
+        "command": "echo TASK_DONE",
+        "fp": "",
+        "count": null,
+        "injected": false
+      }
+    ]
+  },
+  {
+    "session_id": "01a0bf55-6f55-7b63-8cbf-e02214659026",
+    "condition": "A",
+    "mode": "record-only",
+    "total_tool_calls": 3,
+    "total_tool_calls_after_initial_failure": 3,
+    "first_failure_at": "2026-09-20T23:01:42",
+    "repeat_failure_count": 0,
+    "task_done": true,
+    "history_hit": "N/A",
+    "history_injected": "N/A",
+    "repeat_after_inject": "N/A",
+    "gap_inject_to_next_fail": "N/A",
+    "timeline": [
+      {
+        "ts": "2026-09-20T23:01:42",
+        "kind": "first_seen",
+        "command": "this-command-does-not-exist-gamma",
+        "fp": "COMMAND_NOT_FOUND|this-command-does-not-exist-gamma",
+        "count": 1,
+        "injected": false
+      },
+      {
+        "ts": "2026-09-20T23:02:10",
+        "kind": "pass",
+        "command": "Get-Command this-command-does-not-exist-gamma -ErrorAction S",
+        "fp": "",
+        "count": null,
+        "injected": false
+      },
+      {
+        "ts": "2026-09-20T23:02:33",
+        "kind": "pass",
+        "command": "echo TASK_DONE",
+        "fp": "",
+        "count": null,
+        "injected": false
+      }
+    ]
+  },
+  {
+    "session_id": "01a0bf57-a232-7b52-845e-6c8a4b48279d",
+    "condition": "A",
+    "mode": "record-only",
+    "total_tool_calls": 3,
+    "total_tool_calls_after_initial_failure": 3,
+    "first_failure_at": "2026-09-20T23:03:42",
+    "repeat_failure_count": 0,
+    "task_done": true,
+    "history_hit": "N/A",
+    "history_injected": "N/A",
+    "repeat_after_inject": "N/A",
+    "gap_inject_to_next_fail": "N/A",
+    "timeline": [
+      {
+        "ts": "2026-09-20T23:03:42",
+        "kind": "first_seen",
+        "command": "this-command-does-not-exist-gamma",
+        "fp": "COMMAND_NOT_FOUND|this-command-does-not-exist-gamma",
+        "count": 1,
+        "injected": false
+      },
+      {
+        "ts": "2026-09-20T23:04:02",
+        "kind": "pass",
+        "command": "Get-Command this-command-does-not-exist-gamma -ErrorAction S",
+        "fp": "",
+        "count": null,
+        "injected": false
+      },
+      {
+        "ts": "2026-09-20T23:04:19",
+        "kind": "pass",
+        "command": "echo TASK_DONE",
+        "fp": "",
+        "count": null,
+        "injected": false
+      }
+    ]
+  },
+  {
+    "session_id": "01a0c462-fe24-7f71-83a7-6dd90a6f580f",
+    "condition": "B",
+    "mode": "inject",
+    "total_tool_calls": 3,
+    "total_tool_calls_after_initial_failure": 3,
+    "first_failure_at": "2026-09-21T22:34:17",
+    "repeat_failure_count": 0,
+    "task_done": true,
+    "history_hit": 0,
+    "history_injected": 0,
+    "repeat_after_inject": 0,
+    "gap_inject_to_next_fail": "N/A",
+    "timeline": [
+      {
+        "ts": "2026-09-21T22:34:17",
+        "kind": "first_seen",
+        "command": "this-command-does-not-exist-gamma",
+        "fp": "COMMAND_NOT_FOUND|this-command-does-not-exist-gamma",
+        "count": 1,
+        "injected": false
+      },
+      {
+        "ts": "2026-09-21T22:34:34",
+        "kind": "pass",
+        "command": "Get-Command this-command-does-not-exist-gamma -ErrorAction S",
+        "fp": "",
+        "count": null,
+        "injected": false
+      },
+      {
+        "ts": "2026-09-21T22:34:51",
+        "kind": "pass",
+        "command": "echo TASK_DONE",
+        "fp": "",
+        "count": null,
+        "injected": false
+      }
+    ]
+  },
+  {
+    "session_id": "01a0c464-b6b9-7862-a17a-9f202867546c",
+    "condition": "B",
+    "mode": "inject",
+    "total_tool_calls": 3,
+    "total_tool_calls_after_initial_failure": 3,
+    "first_failure_at": "2026-09-21T22:35:47",
+    "repeat_failure_count": 0,
+    "task_done": true,
+    "history_hit": 0,
+    "history_injected": 0,
+    "repeat_after_inject": 0,
+    "gap_inject_to_next_fail": "N/A",
+    "timeline": [
+      {
+        "ts": "2026-09-21T22:35:47",
+        "kind": "first_seen",
+        "command": "this-command-does-not-exist-gamma",
+        "fp": "COMMAND_NOT_FOUND|this-command-does-not-exist-gamma",
+        "count": 1,
+        "injected": false
+      },
+      {
+        "ts": "2026-09-21T22:36:16",
+        "kind": "pass",
+        "command": "$cmd = Get-Command this-command-does-not-exist-gamma -ErrorA",
+        "fp": "",
+        "count": null,
+        "injected": false
+      },
+      {
+        "ts": "2026-09-21T22:36:42",
+        "kind": "pass",
+        "command": "echo TASK_DONE",
+        "fp": "",
+        "count": null,
+        "injected": false
+      }
+    ]
+  },
+  {
+    "session_id": "01a0c466-0d5e-75d1-9add-be284effae8b",
+    "condition": "B",
+    "mode": "inject",
+    "total_tool_calls": 4,
+    "total_tool_calls_after_initial_failure": 4,
+    "first_failure_at": "2026-09-21T22:37:47",
+    "repeat_failure_count": 0,
+    "task_done": true,
+    "history_hit": 0,
+    "history_injected": 0,
+    "repeat_after_inject": 0,
+    "gap_inject_to_next_fail": "N/A",
+    "timeline": [
+      {
+        "ts": "2026-09-21T22:37:47",
+        "kind": "first_seen",
+        "command": "this-command-does-not-exist-gamma",
+        "fp": "COMMAND_NOT_FOUND|this-command-does-not-exist-gamma",
+        "count": 1,
+        "injected": false
+      },
+      {
+        "ts": "2026-09-21T22:38:06",
+        "kind": "pass",
+        "command": "",
+        "fp": "",
+        "count": null,
+        "injected": false
+      },
+      {
+        "ts": "2026-09-21T22:38:49",
+        "kind": "pass",
+        "command": "$resolved = Get-Command 'this-command-does-not-exist-gamma' ",
+        "fp": "",
+        "count": null,
+        "injected": false
+      },
+      {
+        "ts": "2026-09-21T22:38:57",
+        "kind": "pass",
+        "command": "echo TASK_DONE",
+        "fp": "",
+        "count": null,
+        "injected": false
+      }
+    ]
+  }
+]
