@@ -1,0 +1,35 @@
+__pycache__/
+*.pyc
+.syn-*/
+.ana-*/
+
+# SQLite 运行时数据（Step 5A 起为 canonical storage，不进版本库）
+resolution.db
+resolution.db-*
+
+# 运行时产物目录（Hook 判定日志 runtime/hook.log、确认闸行为审计 runtime/confirm.log、
+# 上下文缓存 runtime/context-cache.json、注入去重 runtime/injected-state.jsonl）。
+# 全部是运行时数据，不进版本库 —— 官方安装形态下 DATA_ROOT = 代码根
+# （README §二：`git clone && cd resolution && python cli.py init`），
+# 跑一次 Hook 就会写进这里；若被跟踪/未忽略，用户的仓库开箱即脏。
+runtime/
+
+# 演示脚本的工作目录（每次运行新建一个时间戳子目录，可随时删除）
+demo/.work/
+
+# ---------------------------------------------------------------------------
+# 安装器 / 运行环境产生的数据（packaging/ 引入）
+# 用户的要求：resolution.db、runtime 日志、缓存、.venv 等运行数据一律不进版本库。
+# ---------------------------------------------------------------------------
+
+# 便携模式的数据根（packaging/windows/便携版-免安装.bat 等会写这里）
+# 放在代码根下是为了"整个文件夹拷走就能用"，因此必须忽略，否则开箱即脏。
+user-data/
+
+# 独立运行环境（setup 默认建在数据根下的 venv/；
+# 这里再兜一层，防止有人把 venv 建在代码根）
+.venv/
+venv/
+
+# 安装器写入数据根的元信息（仅便携/数据根落在代码根时可见）
+install.json
